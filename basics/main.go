@@ -4,10 +4,23 @@ import "fmt"
 
 
 func main() {
-	fmt.Println("HELLO " + "THERE")
-	fmt.Println("1+5 = " , 1+5) // concat
-	fmt.Println("7.0/3.0 =", 7.0/3.0)
-	fmt.Println(true && false)
-    fmt.Println(true || false)
-    fmt.Println(!true)
+	var a = "Initial"
+	fmt.Println(a)
+
+	var b,c int= 1,2 
+	fmt.Println(b, c)
+
+	a = "Tameem"
+	fmt.Println(a)
+	// a = 23 error for type conversion
+	// fmt.Println(a)
+
+	var e int // 0 is the def
+	fmt.Println(e)
+	e = 1
+	fmt.Println(e)
+
+	f := "Apple"
+	fmt.Println(f)
+
 }
