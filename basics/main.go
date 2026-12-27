@@ -1,31 +1,58 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"slices"
+)
 
 func main() {
-	// _T_ Arrays
-	var arr [5]int
-	fmt.Println(arr)      // def: [0 0 0 0 0]
-	fmt.Println(len(arr)) // def: 5
-	arr[3] = 32
-	arr[1] = 10
-	fmt.Println(arr) // val: [0 10 0 32 0]
 
-	// b := [5]int{1, 2, 3, 4, 5}
-	// b := [...]int{1, 2, 3, 4, 5}
-	// fmt.Println(b)
-	b := [...]int{100, 3: 400, 500} // insert into index 3
-	fmt.Println("idx:", b)
-	var twoD [2][3]int
-	for i := range 2 {
-		for j := range 3 {
+	var s []string
+	fmt.Println("uninit:", s, s == nil, len(s) == 0)
+
+	s = make([]string, 3)
+	fmt.Println("emp:", s, "len:", len(s), "cap:", cap(s))
+
+	s[0] = "a"
+	s[1] = "b"
+	s[2] = "c"
+	fmt.Println("set:", s)
+	fmt.Println("get:", s[2])
+
+	fmt.Println("len:", len(s))
+
+	s = append(s, "d")
+	s = append(s, "e", "f")
+	fmt.Println("apd:", s)
+
+	c := make([]string, len(s))
+	copy(c, s)
+	fmt.Println("cpy:", c)
+
+	l := s[2:5]
+	fmt.Println("sl1:", l)
+
+	l = s[:5]
+	fmt.Println("sl2:", l)
+
+	l = s[2:]
+	fmt.Println("sl3:", l)
+
+	t := []string{"g", "h", "i"}
+	fmt.Println("dcl:", t)
+
+	t2 := []string{"g", "h", "i"}
+	if slices.Equal(t, t2) {
+		fmt.Println("t == t2")
+	}
+
+	twoD := make([][]int, 3)
+	for i := range 3 {
+		innerLen := i + 1
+		twoD[i] = make([]int, innerLen)
+		for j := range innerLen {
 			twoD[i][j] = i + j
 		}
-	}
-	fmt.Println("2d: ", twoD)
-	twoD = [2][3]int{
-		{1, 2, 3},
-		{1, 2, 3},
 	}
 	fmt.Println("2d: ", twoD)
 }
