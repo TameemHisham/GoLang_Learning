@@ -2,19 +2,16 @@ package main
 
 import "fmt"
 
-func sequence() func() int {
-	i := 0
-	return func() int {
-		i++
-		return i
+func factorial(i int) int {
+	if i == 0 || i == 1 {
+		return 1
 	}
+	return i * factorial(i-1)
 }
-func main() {
-	seq := sequence()
-	fmt.Println(seq())
-	fmt.Println(seq())
-	fmt.Println(seq())
-	seq1 := sequence()
-	fmt.Println(seq1())
 
+func main() {
+	fmt.Println(factorial(1))
+	fmt.Println(factorial(4))
+	fmt.Println(factorial(10))
+	fmt.Println(factorial(5))
 }
