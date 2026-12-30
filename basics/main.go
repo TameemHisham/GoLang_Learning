@@ -2,14 +2,19 @@ package main
 
 import "fmt"
 
-func sum(nums ...int) int {
-	total := 0
-	for _, n := range nums {
-		total += n
+func sequence() func() int {
+	i := 0
+	return func() int {
+		i++
+		return i
 	}
-	return total
 }
-
 func main() {
-	fmt.Println(sum(1, 2, 3, 4, 5))
+	seq := sequence()
+	fmt.Println(seq())
+	fmt.Println(seq())
+	fmt.Println(seq())
+	seq1 := sequence()
+	fmt.Println(seq1())
+
 }
